@@ -1,0 +1,16 @@
+services:
+  builder:
+    image: gcc:latest
+    container_name: c-builder-container
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: bash -c "rm -f test_runner test-results.xml && gcc conversor.c test_conversor.c -o test_runner"
+
+  tester:
+    image: gcc:latest
+    container_name: c-tester-container
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: ./test_runner
